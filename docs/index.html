@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learning Minimal Volume Uncertainty Ellipsoids</title>
+<meta name="description" content="Learning uncertainty ellipsoids of minimal average volume with prescribed coverage, using a calibrated neural network.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['\\(', '\\)']], displayMath: [['$$', '$$']] },
+    svg: { fontCache: 'global' },
+    options: { renderActions: { addMenu: [] } }
+  };
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+  :root {
+    --ink: #1a1f2b;
+    --muted: #5b6472;
+    --paper: #ffffff;
+    --wash: #f5f6f8;
+    --accent: #1d4ed8;      /* link/button color — change to your lab color */
+    --rule: #e3e6ea;
+    --maxw: 780px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Inter", system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.65;
+    font-size: 17px;
+  }
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+
+  header { padding: 120px 0 96px; text-align: center; }
+  h1 {
+    font-family: "Source Serif 4", Georgia, serif;
+    font-weight: 600;
+    font-size: clamp(1.8rem, 4.5vw, 2.6rem);
+    line-height: 1.2;
+    margin-bottom: 18px;
+  }
+  .authors { font-size: 1.05rem; margin-bottom: 6px; }
+  .authors a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--rule); }
+  .authors a:hover { border-color: var(--accent); color: var(--accent); }
+  .affil { color: var(--muted); font-size: 0.95rem; margin-bottom: 4px; }
+  .venue { color: var(--muted); font-size: 0.95rem; font-style: italic; }
+
+  .links { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 24px; }
+  .links a {
+    display: inline-block;
+    padding: 8px 18px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 500;
+  }
+  .links a:hover { background: var(--accent); }
+
+  figure.teaser { margin: 30px 0 0; text-align: center; }
+  figure.teaser img { max-width: 100%; border-radius: 8px; }
+  figcaption { color: var(--muted); font-size: 0.9rem; margin-top: 10px; }
+
+  section { padding: 56px 0 96px; border-top: 1px solid var(--rule); }
+  h2 {
+    font-family: "Source Serif 4", Georgia, serif;
+    font-weight: 600;
+    font-size: 1.45rem;
+    margin-bottom: 14px;
+  }
+  section p + p { margin-top: 14px; }
+  section figure.teaser { margin: 24px 0 4px; }
+  section figure.teaser + p { margin-top: 24px; }
+
+  .abstract { background: var(--wash); border-radius: 10px; padding: 24px 28px; margin: 6px 0; }
+
+  pre.bibtex {
+    background: var(--wash);
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    padding: 20px 22px;
+    overflow-x: auto;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.82rem;
+    line-height: 1.55;
+  }
+
+  footer { padding: 30px 0 48px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 0.9rem; text-align: center; }
+  footer a { color: var(--muted); }
+
+  @media (max-width: 600px) {
+    header { padding: 56px 0 56px; }
+    section { padding: 34px 0 56px; }
+    .abstract { padding: 18px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <h1>Learning Minimal Volume Uncertainty Ellipsoids</h1>
+  <p class="authors">
+    Itai Alon,
+    David Arnon,
+    <a href="https://www.cs.huji.ac.il/~amiw/">Ami Wiesel</a>
+  </p>
+  <p class="affil">The Hebrew University of Jerusalem</p>
+  <p class="venue">IEEE Signal Processing Letters, 2024</p>
+
+  <nav class="links">
+    <a href="https://arxiv.org/abs/2405.02441">Paper (arXiv)</a>
+    <a href="https://doi.org/10.1109/LSP.2024.3398532">Published version</a>
+    <a href="https://github.com/wiesel-lab/lmve">Code</a>
+  </nav>
+</header>
+
+<section class="wrap">
+  <h2>Abstract</h2>
+  <div class="abstract">
+    <p>We consider the problem of learning uncertainty regions for parameter
+    estimation problems. The regions are ellipsoids that minimize the average
+    volumes subject to a prescribed coverage probability. As expected, under the
+    assumption of jointly Gaussian data, we prove that the optimal ellipsoid is
+    centered around the conditional mean and shaped as the conditional covariance
+    matrix. In more practical cases, we propose a differentiable optimization
+    approach for approximately computing the optimal ellipsoids using a neural
+    network with proper calibration. Compared to existing methods, our network
+    requires less storage and less computations in inference time, leading to
+    accurate yet smaller ellipsoids. We demonstrate these advantages on four
+    real-world localization datasets.</p>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>Method</h2>
+  <p>An uncertainty ellipsoid for the parameter \(y\) given the measurement
+  \(x\) is centered at an estimate \(\mu(x)\) and shaped by a positive definite
+  matrix \(C(x)\). We seek the shapes with minimal average volume subject to a
+  prescribed coverage probability. For jointly Gaussian data, the optimal
+  ellipsoid is centered at the conditional mean and shaped as the conditional
+  covariance.</p>
+  <p>In general, LMVE learns \(C(x)\) with a neural network in three phases: it
+  first imitates the nearest-neighbor ellipsoids of NLE, then minimizes the
+  average Mahalanobis distance plus a multiple of the average volume, and finally
+  rescales the ellipsoids on a calibration set to the prescribed coverage.</p>
+</section>
+
+<section class="wrap">
+  <h2>Results</h2>
+  <p>On four localization datasets, with every method calibrated to 90%
+  coverage, LMVE gives the smallest mean volume among the global covariance (GE),
+  the local nearest-neighbor covariances (NLE) and the copula method. Its network
+  needs less memory and inference time than NLE, whose cost grows with the
+  training set.</p>
+</section>
+
+<section class="wrap">
+  <h2>Citation</h2>
+<pre class="bibtex">@article{alon2024learning,
+  title   = {Learning Minimal Volume Uncertainty Ellipsoids},
+  author  = {Alon, Itai and Arnon, David and Wiesel, Ami},
+  journal = {IEEE Signal Processing Letters},
+  volume  = {31},
+  pages   = {1655--1659},
+  year    = {2024},
+  doi     = {10.1109/LSP.2024.3398532}
+}</pre>
+</section>
+
+<footer class="wrap">
+  <p><a href="https://www.cs.huji.ac.il/~amiw/">Wiesel Lab</a> · The Hebrew University of Jerusalem</p>
+</footer>
+
+</body>
+</html>
